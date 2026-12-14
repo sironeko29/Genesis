@@ -1,0 +1,28 @@
+name: Bug report / 不具合
+description: Report a reproducible problem / 再現できる問題を報告
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues follow SECURITY.md. Do not attach checkpoints, secrets or private logs.
+        セキュリティの問題は SECURITY.md を参照してください。保存世界・秘密情報・非公開ログは添付しないでください。
+  - type: input
+    id: environment
+    attributes:
+      label: Version or commit, OS, Python, PyTorch and browser / バージョンと環境
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / 再現手順
+      description: Include seed, initial population, experiment and mutation modes, tick or action budget, and interventions where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior / 期待した結果と実際の結果
+      description: Provide a short, redacted error excerpt if available. A population can go extinct by design.
+    validations:
+      required: true

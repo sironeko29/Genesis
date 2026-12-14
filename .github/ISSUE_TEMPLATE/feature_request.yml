@@ -1,0 +1,20 @@
+name: Feature request / 改善提案
+description: Propose a focused change / 具体的な改善を提案
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Research question or user problem / 研究上の問い・困りごと
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed behavior and alternatives / 変更案と代替案
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: How could we verify it? / 検証方法
+      description: Consider reproducibility, CPU cost, saved worlds and existing policies.

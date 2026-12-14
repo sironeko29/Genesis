@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genesis-ecosystem"
+version = "0.3.1"
+description = "Local CPU ecosystem simulator with two species, shared PPO policies and heritable traits"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT AND OFL-1.1"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "genesis/static/fonts/OFL.txt", "licenses/*.txt"]
+dependencies = [
+    "torch>=2.6,<3",
+    "numpy>=1.26,<3",
+    "flask>=3,<4",
+    "psutil>=5.9",
+    "gymnasium>=1,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+browser = ["playwright>=1.45,<2"]
+
+[project.urls]
+Repository = "https://github.com/sironeko29/GENESIS"
+Issues = "https://github.com/sironeko29/GENESIS/issues"
+
+[project.scripts]
+genesis = "genesis.cli:main"
+
+[tool.setuptools.package-data]
+genesis = ["static/*", "static/fonts/*"]
+
+[tool.setuptools.packages.find]
+include = ["genesis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
