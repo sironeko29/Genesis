@@ -15,7 +15,9 @@ with sync_playwright() as p:
             d=state()
             if test(d):return d
             time.sleep(.1)
-        raise AssertionError(state())
+        snapshot = state()
+        raise AssertionError({key: snapshot.get(key) for key in
+                              ("run_id", "seq", "status", "error", "render", "paused")})
     def cmd(data):
         old=state()['seq'];r=page.request.post(BASE+'/api/command',data=data);assert r.ok
         d=wait(lambda d:d['seq']>old);assert not d.get('error'),d.get('error');return d
@@ -57,7 +59,15 @@ with sync_playwright() as p:
     assert page.request.get(BASE+'/api/history/'+d['run_id']+'.csv').ok
     assert page.request.get(BASE+'/api/history/'+d['run_id']+'.json').json()
     tab('種族別の分析');page.locator('#refreshRuns').click();page.wait_for_function('runs.length>0')
-    page.locator('#render').uncheck();wait(lambda d:d['render'] is False);page.locator('#render').check();wait(lambda d:d['render'] is True)
+    # A worker snapshot can reach the API before the browser's next poll.
+    # Wait for the corresponding UI acknowledgement before toggling again.
+    render = page.locator('#render')
+    for enabled in (False, True):
+        render.set_checked(enabled)
+        wait(lambda d: d['render'] is enabled)
+        page.wait_for_function("""enabled => state.render === enabled &&
+            document.querySelector('#render').checked === enabled &&
+            document.querySelector('#renderoff').hidden === enabled""", arg=enabled)
     page.set_viewport_size(dict(width=390,height=844))
     for name in ('観戦・介入','種族別の分析','環境・報酬設定','実験・保存管理'):
         tab(name);page.wait_for_timeout(150);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),name
